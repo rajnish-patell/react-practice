@@ -15,29 +15,15 @@ const HeavyCard = lazy(() =>
             ];
 
             return (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    style={{
-                      background: "linear-gradient(135deg, #1e293b, #334155)",
-                      border: "1px solid #475569",
-                      borderRadius: "12px",
-                      padding: "20px",
-                      transition: "transform 0.2s, box-shadow 0.2s",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-4px)";
-                      e.currentTarget.style.boxShadow = "0 8px 24px rgba(99,102,241,0.2)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "translateY(0)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
+                    className="bg-slate-800/60 border border-slate-700/50 hover:border-indigo-500/40 rounded-xl p-5 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/5 transition duration-300 group"
                   >
-                    <span style={{ fontSize: "2rem" }}>{item.icon}</span>
-                    <h3 style={{ margin: "8px 0 4px", color: "#c4b5fd", fontSize: "1.1rem" }}>{item.title}</h3>
-                    <p style={{ color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.6 }}>{item.desc}</p>
+                    <span className="text-3xl block group-hover:scale-110 transition duration-300 transform origin-left">{item.icon}</span>
+                    <h3 className="text-indigo-300 font-semibold text-base mt-3 mb-1.5">{item.title}</h3>
+                    <p className="text-slate-400 text-xs leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -51,30 +37,11 @@ const HeavyCard = lazy(() =>
 
 function FallbackSpinner() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "16px",
-        padding: "4rem 2rem",
-      }}
-    >
-      <div
-        style={{
-          width: 48,
-          height: 48,
-          border: "4px solid #334155",
-          borderTop: "4px solid #818cf8",
-          borderRadius: "50%",
-          animation: "spin 0.8s linear infinite",
-        }}
-      />
-      <p style={{ color: "#94a3b8", fontSize: "0.95rem" }}>
-        Lazy loading the component…
+    <div className="flex flex-col items-center justify-center gap-3 py-12 px-6 bg-slate-900/40 border border-slate-800 rounded-2xl">
+      <div className="w-10 h-10 border-2 border-slate-700 border-t-indigo-500 rounded-full animate-spin" />
+      <p className="text-slate-400 text-xs tracking-wider">
+        Fetching chunk over simulated network (2s delay)...
       </p>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
@@ -83,39 +50,29 @@ function LazyLoading() {
   const [showHeavy, setShowHeavy] = useState(false);
 
   return (
-    <div>
-      <h2 style={{ fontSize: "1.35rem", marginBottom: "6px" }}>
-        🦥 React Lazy Loading
-      </h2>
-      <p style={{ color: "#94a3b8", marginBottom: "20px", lineHeight: 1.6 }}>
-        <code style={{ color: "#c4b5fd" }}>React.lazy()</code> lets you defer
-        loading a component's code until it's actually rendered. Combined with{" "}
-        <code style={{ color: "#c4b5fd" }}>&lt;Suspense&gt;</code>, you get a
-        smooth loading experience. Click the button below — the component is
-        loaded with a fake 2-second delay so you can see the fallback.
-      </p>
+    <div className="space-y-6">
+      <div className="bg-slate-800/40 border border-slate-700/40 rounded-2xl p-6">
+        <h2 className="text-lg font-bold text-white mb-2">
+          🦥 React Lazy Loading Demo
+        </h2>
+        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+          <code className="text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded text-xs font-mono">React.lazy()</code> lets you defer
+          loading a component's bundle until it's rendered. Combined with{" "}
+          <code className="text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded text-xs font-mono">&lt;Suspense&gt;</code>,
+          it avoids downloading unused code upfront. Click below to load the bundle dynamically with an artificial delay.
+        </p>
 
-      <button
-        onClick={() => setShowHeavy((prev) => !prev)}
-        style={{
-          padding: "10px 24px",
-          border: "none",
-          borderRadius: "8px",
-          background: showHeavy
-            ? "linear-gradient(135deg, #ef4444, #f97316)"
-            : "linear-gradient(135deg, #6366f1, #8b5cf6)",
-          color: "#fff",
-          fontWeight: 600,
-          fontSize: "0.9rem",
-          cursor: "pointer",
-          transition: "transform 0.15s",
-          marginBottom: "24px",
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.04)")}
-        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-      >
-        {showHeavy ? "🔻 Unmount Component" : "🚀 Load Heavy Component"}
-      </button>
+        <button
+          onClick={() => setShowHeavy((prev) => !prev)}
+          className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all transform hover:scale-[1.02] active:scale-[0.98] ${
+            showHeavy
+              ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/10"
+              : "bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-md shadow-indigo-500/10"
+          }`}
+        >
+          {showHeavy ? "🔻 Unmount Heavy Component" : "🚀 Load Heavy Component"}
+        </button>
+      </div>
 
       {showHeavy && (
         <Suspense fallback={<FallbackSpinner />}>

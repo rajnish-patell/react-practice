@@ -4,28 +4,24 @@
  * Single source of truth for every tab in the sidebar.
  * Add a new topic → add one object here. That's it.
  *
- * Fields:
- *   id              – unique string key
- *   label           – display name
- *   icon            – emoji shown in sidebar + header
- *   simpleDefinition – one-liner shown in the header
- *   description     – deeper explanation shown in ConceptCard
- *   keyPoints       – array of bullet points
- *   codeExample     – code snippet string
- *   whenToUse       – comma-separated real-world use cases
- *   component       – live demo JSX (null = show ConceptCard)
+ * Performance Technique:
+ *   Every live demo component is lazy-loaded dynamically using React.lazy().
+ *   This prevents code bloating and reduces the initial bundle size,
+ *   meaning the user only downloads the code for the demo they actually click.
  */
-import Virtualization from '../components/Virtualization/Virtualization'
-import LazyLoading from '../components/LazyLoading/LazyLoading'
-import UseStateDemo from '../components/UseStateDemo/UseStateDemo'
-import UseEffectDemo from '../components/UseEffectDemo/UseEffectDemo'
-import UseMemoDemo from '../components/UseMemoDemo/UseMemoDemo'
-import UseCallbackDemo from '../components/UseCallbackDemo/UseCallbackDemo'
-import UseRefDemo from '../components/UseRefDemo/UseRefDemo'
-import ContextDemo from '../components/ContextDemo/ContextDemo'
-import UseReducerDemo from '../components/UseReducerDemo/UseReducerDemo'
-import ReactMemoDemo from '../components/ReactMemoDemo/ReactMemoDemo'
-import CustomHooksDemo from '../components/CustomHooksDemo/CustomHooksDemo'
+import { lazy } from 'react'
+
+const Virtualization = lazy(() => import('../components/Virtualization/Virtualization'))
+const LazyLoading = lazy(() => import('../components/LazyLoading/LazyLoading'))
+const UseStateDemo = lazy(() => import('../components/UseStateDemo/UseStateDemo'))
+const UseEffectDemo = lazy(() => import('../components/UseEffectDemo/UseEffectDemo'))
+const UseMemoDemo = lazy(() => import('../components/UseMemoDemo/UseMemoDemo'))
+const UseCallbackDemo = lazy(() => import('../components/UseCallbackDemo/UseCallbackDemo'))
+const UseRefDemo = lazy(() => import('../components/UseRefDemo/UseRefDemo'))
+const ContextDemo = lazy(() => import('../components/ContextDemo/ContextDemo'))
+const UseReducerDemo = lazy(() => import('../components/UseReducerDemo/UseReducerDemo'))
+const ReactMemoDemo = lazy(() => import('../components/ReactMemoDemo/ReactMemoDemo'))
+const CustomHooksDemo = lazy(() => import('../components/CustomHooksDemo/CustomHooksDemo'))
 
 const tabs = [
   {
@@ -50,7 +46,7 @@ const tabs = [
   rowProps={{ items }}
 />`,
     whenToUse: 'Rendering large lists (100+ items), infinite scroll feeds, data tables, chat logs, file explorers.',
-    component: <Virtualization />,
+    component: Virtualization,
   },
   {
     id: 'lazy-loading',
@@ -74,7 +70,7 @@ function Dashboard() {
   );
 }`,
     whenToUse: 'Route-level code splitting, heavy chart/editor components, admin panels, modals with complex content.',
-    component: <LazyLoading />,
+    component: LazyLoading,
   },
   {
     id: 'use-state',
@@ -99,7 +95,7 @@ setCount(prev => prev + 1);
 // Object state — always spread to preserve other keys!
 setUser(prev => ({ ...prev, name: 'Jane' }));`,
     whenToUse: 'Form inputs, toggles, counters, any simple UI state that changes over time.',
-    component: <UseStateDemo />,
+    component: UseStateDemo,
   },
   {
     id: 'use-effect',
@@ -118,7 +114,7 @@ setUser(prev => ({ ...prev, name: 'Jane' }));`,
   return () => clearInterval(id); // cleanup on unmount
 }, []); // [] = run once on mount`,
     whenToUse: 'Fetching data, subscribing to WebSockets, timers, window event listeners, syncing with localStorage.',
-    component: <UseEffectDemo />,
+    component: UseEffectDemo,
   },
   {
     id: 'use-memo',
@@ -137,7 +133,7 @@ setUser(prev => ({ ...prev, name: 'Jane' }));`,
   return products.filter(p => p.name.includes(query));
 }, [products, query]);`,
     whenToUse: 'Filtering/sorting large arrays, complex derived state, stable object references for context values.',
-    component: <UseMemoDemo />,
+    component: UseMemoDemo,
   },
   {
     id: 'use-callback',
@@ -158,7 +154,7 @@ const handleDelete = useCallback((id) => {
 
 <MemoizedChild onDelete={handleDelete} />`,
     whenToUse: 'Event handlers passed to memoized children, callbacks used as deps in other hooks, debounced handlers.',
-    component: <UseCallbackDemo />,
+    component: UseCallbackDemo,
   },
   {
     id: 'use-ref',
@@ -179,7 +175,7 @@ const focusInput = () => inputRef.current.focus();
 
 return <input ref={inputRef} />;`,
     whenToUse: 'Focusing inputs, measuring DOM elements, tracking previous values, holding timer/interval IDs.',
-    component: <UseRefDemo />,
+    component: UseRefDemo,
   },
   {
     id: 'context',
@@ -203,7 +199,7 @@ return <input ref={inputRef} />;`,
 // Any child can consume directly
 const { theme } = useContext(ThemeCtx);`,
     whenToUse: 'Theme toggling, auth state, i18n, feature flags, shopping cart, notifications.',
-    component: <ContextDemo />,
+    component: ContextDemo,
   },
   {
     id: 'use-reducer',
@@ -229,7 +225,7 @@ const { theme } = useContext(ThemeCtx);`,
 const [todos, dispatch] = useReducer(reducer, []);
 dispatch({ type: 'ADD', text: 'Buy milk' });`,
     whenToUse: 'Todo apps, forms with many fields, multi-step wizards, undo/redo, any state machine.',
-    component: <UseReducerDemo />,
+    component: UseReducerDemo,
   },
   {
     id: 'react-memo',
@@ -253,7 +249,7 @@ const Chart = React.memo(Chart, (prev, next) => {
   return prev.data.length === next.data.length; // skip if length same
 });`,
     whenToUse: 'Expensive list items, charts, components under frequently-updating parents, design system primitives.',
-    component: <ReactMemoDemo />,
+    component: ReactMemoDemo,
   },
   {
     id: 'custom-hooks',
@@ -282,7 +278,7 @@ const Chart = React.memo(Chart, (prev, next) => {
 // Usage — zero boilerplate in the component
 const { data, loading } = useFetch('/api/users');`,
     whenToUse: 'Data fetching, form validation, localStorage sync, debounced values, auth, media queries.',
-    component: <CustomHooksDemo />,
+    component: CustomHooksDemo,
   },
 ]
 
