@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),tailwindcss(),],
+  // Placed tailwindcss() before react() for correct compilation order in Tailwind CSS v4
+  plugins: [tailwindcss(), react()],
 })
